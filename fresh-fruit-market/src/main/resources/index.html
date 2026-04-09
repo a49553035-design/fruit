@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鮮果園 | Fresh Fruit Market</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="location.reload()">
+                <i class="fa-solid fa-leaf text-brand-green text-2xl"></i>
+                <h1 class="text-2xl font-bold text-gray-800">鮮果園</h1>
+            </div>
+            <button id="cartBtn" class="relative text-gray-600 hover:text-brand-darkGreen transition transform hover:scale-110">
+                <i class="fa-solid fa-cart-shopping text-xl"></i>
+                <span id="cartCount" class="hidden absolute -top-2 -right-2 bg-brand-orange text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section id="heroSection" class="relative bg-gray-200">
+        <div class="hero-slider">
+            <div class="relative h-[400px] md:h-[550px]">
+                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/30 flex items-center justify-center text-center text-white px-4">
+                    <div>
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">產地直送 鮮甜滋味</h2>
+                        <p class="text-lg md:text-xl drop-shadow-md">嚴選優質果園，每日新鮮配送至府上</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative h-[400px] md:h-[550px]">
+                <img src="https://images.unsplash.com/photo-1550583724-b26926559303?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center text-center text-white px-4">
+                    <div>
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">夏季限定 鳳梨祭</h2>
+                        <p class="text-lg md:text-xl drop-shadow-md">輸入優惠碼 <span class="text-brand-green font-bold">FRESH80</span> 享 8 折優惠</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="flex-grow container mx-auto px-4 py-12">
+        <div id="categoryFilters" class="flex flex-wrap justify-center gap-3 mb-12">
+            <button class="filter-btn active px-6 py-2 rounded-full text-sm font-medium border border-gray-200" data-category="all">全部商品</button>
+            <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium border border-gray-200" data-category="tropical">熱帶水果</button>
+            <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium border border-gray-200" data-category="berry">漿果類</button>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            </div>
+    </main>
+
+    <footer class="bg-[#1e293b] text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4 text-white">
+                        <i class="fa-solid fa-leaf text-brand-green text-2xl"></i>
+                        <h2 class="text-2xl font-bold">鮮果園</h2>
+                    </div>
+                    <p class="leading-relaxed text-sm">致力於提供最新鮮、最健康的水果選擇。我們的承諾是品質與滿意度。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">快速連結</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-brand-green transition">首頁</a></li>
+                        <li><a href="#productGrid" class="hover:text-brand-green transition">商品列表</a></li>
+                        <li><a href="#" class="hover:text-brand-green transition">配送說明</a></li>
+                        <li><a href="#" class="hover:text-brand-green transition">聯絡我們</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">訂閱電子報</h3>
+                    <form id="subscribeForm" class="flex overflow-hidden rounded-lg">
+                        <input type="email" id="subscribeEmail" placeholder="您的電子信箱" class="bg-[#334155] text-white flex-1 px-4 py-3 focus:outline-none">
+                        <button type="submit" class="bg-brand-green text-white font-bold px-6 hover:bg-green-500 transition">訂閱</button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 鮮果園 Fresh Fruit Market. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartSidebar" class="hidden fixed inset-0 z-[60] overflow-hidden">
+        <div class="absolute inset-0 bg-black/50" id="closeCartOverlay"></div>
+        <div class="fixed inset-y-0 right-0 flex max-w-full pl-10">
+            <div class="w-screen max-w-md bg-white shadow-xl flex flex-col">
+                <div class="flex-1 overflow-y-auto px-4 py-6">
+                    <div class="flex items-center justify-between border-b pb-4">
+                        <h2 class="text-lg font-bold">購物清單</h2>
+                        <button id="closeCartBtn" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+                    </div>
+                    <ul id="cartList" class="mt-4 divide-y divide-gray-100"></ul>
+                </div>
+                <div class="border-t border-gray-200 px-4 py-6 bg-gray-50">
+                    <div class="mb-4">
+                        <div class="flex gap-2">
+                            <input type="text" id="couponInput" placeholder="輸入優惠碼" class="flex-1 border rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-brand-green outline-none">
+                            <button id="applyCoupon" class="bg-gray-200 text-gray-700 px-4 rounded-md text-sm hover:bg-gray-300">套用</button>
+                        </div>
+                        <p id="couponMsg" class="text-xs mt-2 hidden"></p>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-sm"><span>小計</span><span id="subtotalAmount">$0</span></div>
+                        <div id="discountRow" class="flex justify-between text-brand-orange hidden">
+                            <span>優惠 (<span id="couponName"></span>)</span><span id="discountAmount">-$0</span>
+                        </div>
+                        <div class="flex justify-between text-xl font-bold border-t pt-2"><span>總計</span><span id="totalAmount">$0</span></div>
+                    </div>
+					<button id="clearCartBtn"
+					        class="w-full mb-3 bg-red-50 text-red-600 py-2 rounded-md font-bold hover:bg-red-100 transition">
+					    清空購物車
+					</button>
+                    <button id="checkoutBtn" class="w-full mt-6 bg-brand-darkGreen text-white py-3 rounded-md font-bold hover:bg-green-800 shadow-lg transition">前往結帳</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full relative z-10 text-center shadow-2xl">
+            <div class="w-16 h-16 bg-green-100 text-brand-darkGreen rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-check text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">訂單已完成！</h3>
+            <p class="text-gray-600 mb-6">新鮮水果即將為您送達。</p>
+            <button id="closeModalBtn" class="w-full bg-brand-darkGreen text-white py-3 rounded-lg font-bold">確認</button>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-6 right-6 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-2xl z-50 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-brand-green"></i><span>已加入購物車</span>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+	<!-- 🔥 先載入購物車模組，再載入頁面邏輯 -->
+	<script src="cart-manager.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>

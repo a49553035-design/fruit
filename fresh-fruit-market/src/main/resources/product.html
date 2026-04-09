@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品詳情 | 鮮果園</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex flex-col min-h-screen bg-gray-50">
+
+    <!-- ── Header ── -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="location.href='index.html'">
+                <i class="fa-solid fa-leaf text-brand-green text-2xl"></i>
+                <h1 class="text-2xl font-bold text-gray-800">鮮果園</h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="index.html"
+                   class="text-gray-500 hover:text-brand-darkGreen text-sm font-medium transition flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-left"></i>返回列表
+                </a>
+                <button id="cartBtn" class="relative text-gray-600 hover:text-brand-darkGreen transition transform hover:scale-110">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span id="cartCount"
+                          class="hidden absolute -top-2 -right-2 bg-brand-orange text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── 麵包屑 ── -->
+    <div class="container mx-auto px-4 py-3">
+        <nav class="text-sm text-gray-400">
+            <a href="index.html" class="hover:text-brand-darkGreen transition">首頁</a>
+            <span class="mx-2">/</span>
+            <span id="breadcrumbName" class="text-gray-600">載入中...</span>
+        </nav>
+    </div>
+
+    <!-- ── 主內容 ── -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+
+        <!-- 載入中 -->
+        <div id="loadingState" class="flex justify-center items-center py-32">
+            <div class="text-center text-gray-400">
+                <i class="fa-solid fa-spinner fa-spin text-4xl mb-4 block"></i>
+                <p>載入商品資訊中...</p>
+            </div>
+        </div>
+
+        <!-- 錯誤狀態 -->
+        <div id="errorState" class="hidden text-center py-32 text-red-400">
+            <i class="fa-solid fa-circle-exclamation text-4xl mb-4 block"></i>
+            <p class="text-lg">找不到此商品</p>
+            <a href="index.html"
+               class="inline-block mt-4 px-6 py-2 bg-brand-darkGreen text-white rounded-lg text-sm font-medium hover:bg-green-800 transition">
+                返回商品列表
+            </a>
+        </div>
+
+        <!-- 商品詳情 -->
+        <div id="productDetail" class="hidden">
+
+            <!-- 上半：圖片 + 購買區 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+
+                <!-- 左：圖片 -->
+                <div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-md">
+                        <img id="productImage" src="" alt=""
+                             class="w-full aspect-square object-cover">
+                    </div>
+                    <!-- 標籤 -->
+                    <div class="mt-4 flex gap-2 flex-wrap">
+                        <span id="categoryBadge"
+                              class="px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-brand-darkGreen"></span>
+                        <span id="stockBadge"
+                              class="px-3 py-1 rounded-full text-sm font-medium"></span>
+                    </div>
+                </div>
+
+                <!-- 右：資訊 + 操作 -->
+                <div class="flex flex-col justify-center">
+
+                    <h1 id="productName"
+                        class="text-3xl md:text-4xl font-bold text-gray-800 mb-3"></h1>
+                    <p id="productDescription"
+                       class="text-gray-500 text-lg leading-relaxed mb-6"></p>
+
+                    <!-- 價格 -->
+                    <div class="flex items-baseline gap-3 mb-8">
+                        <span class="text-gray-400 text-sm">售價</span>
+                        <span id="productPrice" class="text-4xl font-bold text-brand-orange"></span>
+                        <span class="text-gray-400 text-sm">/ 份</span>
+                    </div>
+
+                    <!-- 數量選擇 -->
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="text-gray-600 font-medium w-10">數量</span>
+                        <div class="flex items-center border-2 border-gray-200 rounded-xl overflow-hidden">
+                            <button id="qtyMinus"
+                                    class="w-10 h-10 text-gray-600 hover:bg-gray-100 transition font-bold text-xl">−</button>
+                            <span id="qtyDisplay"
+                                  class="w-14 text-center font-bold text-gray-800 text-lg">1</span>
+                            <button id="qtyPlus"
+                                    class="w-10 h-10 text-gray-600 hover:bg-gray-100 transition font-bold text-xl">＋</button>
+                        </div>
+                    </div>
+
+                    <!-- 加入購物車 -->
+                    <button id="addToCartBtn"
+                            class="w-full bg-brand-darkGreen text-white py-4 rounded-xl font-bold text-lg hover:bg-green-800 transition shadow-lg flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-cart-plus"></i>加入購物車
+                    </button>
+
+                    <p class="text-center text-sm text-gray-400 mt-4">
+                        <i class="fa-solid fa-truck mr-1"></i>滿 $500 免運費
+                    </p>
+                </div>
+            </div>
+
+            <!-- 下半：商品介紹三欄 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+
+                <!-- 產品特色 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm">
+                    <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-star text-brand-orange"></i>產品特色
+                    </h3>
+                    <ul id="productFeatures" class="space-y-2 text-gray-600 text-sm"></ul>
+                </div>
+
+                <!-- 產地資訊 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm">
+                    <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-map-marker-alt text-brand-green"></i>產地資訊
+                    </h3>
+                    <ul id="productOrigin" class="space-y-2 text-gray-600 text-sm"></ul>
+                </div>
+
+                <!-- 保存方式 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm">
+                    <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-box text-blue-400"></i>保存方式
+                    </h3>
+                    <ul id="productStorage" class="space-y-2 text-gray-600 text-sm"></ul>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ── 購物車側欄 ── -->
+    <div id="cartSidebar" class="hidden fixed inset-0 z-[60] overflow-hidden">
+        <div class="absolute inset-0 bg-black/50" id="closeCartOverlay"></div>
+        <div class="fixed inset-y-0 right-0 flex max-w-full pl-10">
+            <div class="w-screen max-w-md bg-white shadow-xl flex flex-col">
+                <div class="flex-1 overflow-y-auto px-4 py-6">
+                    <div class="flex items-center justify-between border-b pb-4">
+                        <h2 class="text-lg font-bold">購物清單</h2>
+                        <button id="closeCartBtn" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+                    </div>
+                    <ul id="cartList" class="mt-4 divide-y divide-gray-100"></ul>
+                </div>
+                <div class="border-t border-gray-200 px-4 py-6 bg-gray-50">
+                    <div class="mb-4">
+                        <div class="flex gap-2">
+                            <input type="text" id="couponInput" placeholder="輸入優惠碼"
+                                   class="flex-1 border rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-brand-green outline-none">
+                            <button id="applyCoupon"
+                                    class="bg-gray-200 text-gray-700 px-4 rounded-md text-sm hover:bg-gray-300">套用</button>
+                        </div>
+                        <p id="couponMsg" class="text-xs mt-2 hidden"></p>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-sm">
+                            <span>小計</span><span id="subtotalAmount">$0</span>
+                        </div>
+                        <div id="discountRow" class="flex justify-between text-brand-orange hidden">
+                            <span>優惠 (<span id="couponName"></span>)</span>
+                            <span id="discountAmount">-$0</span>
+                        </div>
+                        <div class="flex justify-between text-xl font-bold border-t pt-2">
+                            <span>總計</span><span id="totalAmount">$0</span>
+                        </div>
+                    </div>
+					
+					<!-- 🔥 加入這一段：清空購物車按鈕 -->
+					<button id="clearCartBtn"
+					        class="w-full mb-3 bg-red-50 text-red-600 py-2 rounded-md font-bold hover:bg-red-100 transition">
+					    清空購物車
+					</button>
+					
+                    <button id="checkoutBtn"
+                            class="w-full mt-6 bg-brand-darkGreen text-white py-3 rounded-md font-bold hover:bg-green-800 shadow-lg transition">
+                        前往結帳
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── 結帳完成 Modal ── -->
+    <div id="checkoutModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full relative z-10 text-center shadow-2xl">
+            <div class="w-16 h-16 bg-green-100 text-brand-darkGreen rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-check text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">訂單已完成！</h3>
+            <p class="text-gray-600 mb-6">新鮮水果即將為您送達。</p>
+            <button id="closeModalBtn"
+                    class="w-full bg-brand-darkGreen text-white py-3 rounded-lg font-bold">確認</button>
+        </div>
+    </div>
+
+    <!-- ── Toast ── -->
+    <div id="toast"
+         class="hidden fixed bottom-6 right-6 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-2xl z-50 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-brand-green"></i><span>已加入購物車</span>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	<!-- 🔥 先載入購物車模組，再載入頁面邏輯 -->
+	<script src="cart-manager.js"></script>
+	<script src="product.js"></script>
+</body>
+</html>
